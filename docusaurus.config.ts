@@ -19,6 +19,8 @@ const config: Config = {
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/mac-setup/',
+  // GitHub Pages serves directory indexes; keep links and canonicals consistent.
+  trailingSlash: true,
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
@@ -51,6 +53,9 @@ const config: Config = {
           sidebarCollapsed: false,
         },
         blog: false, // Disable the blog plugin
+        sitemap: {
+          ignorePatterns: ['/mac-setup/search', '/mac-setup/search/'],
+        },
         theme: {
           customCss: './src/css/custom.css',
         },
