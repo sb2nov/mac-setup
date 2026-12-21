@@ -17,6 +17,23 @@ command-line tools rely on them. We'll also show you some useful daily use
 applications. As you read and follow these steps, feel free to post any
 feedback or comments you may have.
 
+## Publishing
+
+Run `make ci` to lint, type-check, test, build, and verify the generated
+sitemap, canonical URLs, and internal links. Verification checks exact filename
+casing even on macOS. Search pages are excluded from the sitemap.
+
+From a clean, committed checkout, run `yarn deploy --dry-run` to inspect the
+replacement of `gh-pages`, then `yarn deploy` (or `make deploy`) to publish.
+Publishing uses a temporary checkout and replaces all old tracked output before
+copying the new build. Your source branch and working files stay in place.
+Do not copy `build/` over an existing Pages checkout: old uppercase directories
+can survive and break lowercase URLs on GitHub Pages.
+
+Pages must publish from the root of `gh-pages` without a custom domain. The
+personal site's Next.js proxy serves the guide at `/mac-setup/` and permanently
+redirects legacy GitBook URLs to the current lowercase routes.
+
 ## Contributing to the guide
 
 All contributions to the guide are welcome. Please help add support for other

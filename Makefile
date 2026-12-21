@@ -1,10 +1,10 @@
-.PHONY: ci build deploy deps lint serve typecheck
+.PHONY: ci build deploy deps lint serve typecheck test verify-build
 
 YARN			= $(shell command -v yarn 2> /dev/null)
 MARKDOWNLINT	= $(shell command -v ./node_modules/.bin/markdownlint 2> /dev/null)
 
 # This is run on CI to verify linting/types are OK and that the guide builds
-ci: lint typecheck build
+ci: lint typecheck test build verify-build
 
 # Build the Docusaurus site
 build:
@@ -16,7 +16,13 @@ endif
 
 # Deploy new version of the guide
 deploy:
-	sh ./scripts/publish_docusaurus.sh
+	bash ./scripts/publish_docusaurus.sh
+
+test:
+	$(YARN) run test
+
+verify-build:
+	$(YARN) run verify:build
 
 # Install dependencies
 deps:
